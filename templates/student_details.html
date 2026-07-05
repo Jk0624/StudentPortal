@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Student Details</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    {% include "navbar.html" %}
+    <main>
+
+    <div class="details-container">
+
+        <div class="details-card">
+
+            <h1>Student Details</h1>
+
+            <div class="student-profile">
+
+                <!-- Student Image -->
+                <div class="student-photo">
+
+    <img
+        src="{{ url_for('static', filename='uploads/' + student['image']) }}"
+        alt="Student Image">
+
+    <h3>
+        {{ student["first_name"] }}
+        {{ student["last_name"] }}
+    </h3>
+
+    {% if student["admission_status"] == "Admitted" %}
+
+        <span class="status admitted">
+            Admitted
+        </span>
+
+    {% elif student["admission_status"] == "Not Admitted" %}
+
+        <span class="status rejected">
+            Not Admitted
+        </span>
+
+    {% else %}
+
+        {% if student["admission_status"] == "Admitted" %}
+
+    <span id="profile-status" class="status admitted">
+        Admitted
+    </span>
+
+{% elif student["admission_status"] == "Not Admitted" %}
+
+    <span id="profile-status" class="status rejected">
+        Not Admitted
+    </span>
+
+{% else %}
+
+    <span id="profile-status" class="status pending">
+        Undecided
+    </span>
+
+{% endif %}
+
+    {% endif %}
+
+</div> 
+
+                <!-- Student Information -->
+                <div class="student-info">
+
+                    <h2>
+                        {{ student["first_name"] }}
+                        {{ student["middle_name"] }}
+                        {{ student["last_name"] }}
+                    </h2>
+
+                    <p><strong>Email:</strong> {{ student["email"] }}</p>
+
+                    <p><strong>Phone:</strong> {{ student["phone"] }}</p>
+
+                    <p><strong>State:</strong> {{ student["state"] }}</p>
+
+                    <p><strong>LGA:</strong> {{ student["lga"] }}</p>
+
+                    <p><strong>Gender:</strong> {{ student["gender"] }}</p>
+
+                    <p><strong>Date of Birth:</strong> {{ student["date_of_birth"] }}</p>
+
+                    <p><strong>JAMB Score:</strong> {{ student["jamb_score"] }}</p>
+
+                    <hr>
+
+                    <label for="admission_status">
+
+                        <strong>Admission Status</strong>
+
+                    </label>
+
+                    <select
+                        id="admission_status"
+                        data-student-id="{{ student['id'] }}">
+
+                        <option value="Undecided"
+                            {% if student["admission_status"] == "Undecided" %}
+                                selected
+                            {% endif %}>
+                            Undecided
+                        </option>
+
+                        <option value="Admitted"
+                            {% if student["admission_status"] == "Admitted" %}
+                                selected
+                            {% endif %}>
+                            Admitted
+                        </option>
+
+                        <option value="Not Admitted"
+                            {% if student["admission_status"] == "Not Admitted" %}
+                                selected
+                            {% endif %}>
+                            Not Admitted
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+    {% include "footer.html" %}
+    <script src="{{ url_for('static', filename='js/student_details.js') }}"></script>
+    
+</body>
+
+</html>
