@@ -3,16 +3,19 @@ from flask_mysqldb import MySQL
 import os 
 from datetime import datetime 
 from MySQLdb.cursors import DictCursor
+from dotenv import load_dotenv
 
 # Create the Flask application
 app = Flask(__name__)
+load_dotenv()
 
 # MySQL Configuration
-app.config["MYSQL_HOST"] = "localhost"
-app.config["MYSQL_USER"] = "root"
-app.config["MYSQL_PASSWORD"] = "StudentPortal@2026"
-app.config["MYSQL_DB"] = "student_portal"
-app.config["UPLOAD_FOLDER"] = "static/uploads"  # Folder to store uploaded images  
+app.config["MYSQL_HOST"] = os.getenv("MYSQL_HOST")
+app.config["MYSQL_USER"] = os.getenv("MYSQL_USER")
+app.config["MYSQL_PASSWORD"] = os.getenv("MYSQL_PASSWORD")
+app.config["MYSQL_DB"] = os.getenv("MYSQL_DB")
+app.config["UPLOAD_FOLDER"] = os.getenv("UPLOAD_FOLDER")
+ # Folder to store uploaded images  
 mysql = MySQL(app)
 
 @app.route("/test-db")
@@ -31,7 +34,19 @@ def test_db():
 # Home page route
 @app.route("/")
 def home():
-    return render_template("index.html")
+
+    cursor = mysql.connection.cursor(DictCursor)
+
+    cursor.execute("SELECT * FROM students")
+
+    students = cursor.fetchall()
+
+    cursor.close()
+
+    return render_template(
+        "index.html",
+        students=students
+    )
 
 
 #for the portal page
@@ -167,6 +182,9 @@ def add_header(response):
     response.headers["Pragma"] = "no-cache"
     response.headers["Expires"] = "0"
     return response
+
+
+
 
 # Run the application
 if __name__ == "__main__":
